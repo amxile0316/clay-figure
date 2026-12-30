@@ -81,4 +81,91 @@ export const asianMale={
   hair:{color:'#141210',groom:{cut:'sidePart'}},outfit:[]
 }
 
-export const builtInBodies=[petite,anime,evan,jade,asianMale]
+// Stylized white-mannequin presets follow the ball-jointed display figure
+// proportion style: smaller head, long legs and a focused silhouette. They
+// open bald and unclothed so the figure reads like a clay reference model.
+const dollHourglass={
+  ...petite,id:'dollHourglass',base:petite.id,name:'白模女性·沙漏',thumb:'./thumbs/bodies/doll-hourglass.webp',
+  recommendedFill:'realistic',outfit:[],
+  detail:{
+    ...petite.detail,
+    survey:{...petite.detail.survey,shoulderLevel:2,trapezius:10,throatTop:1.2,neckChest:10.6},
+    proportions:{
+      head:-8,headWidth:-5,neck:-14,shoulder:-5,shoulderY:-6,
+      chestSide:4,chest:2,waist:-20,hip:16,pelvisY:38,kneeY:30,
+      thigh:3,knee:-5,calf:-6,ankle:-7,foot:-2,
+      ribDepth:2,waistDepth:-12,seatDepth:16,legDepth:8,shinDepth:2
+    }
+  },
+  pose:'contrapposto',face:'neutral',
+  faceValues:{
+    faceWidth:14,forehead:4,temples:6,browHeight:0,browArch:-4,browDepth:-6,
+    eyeSize:2,eyeSpace:6,eyeTilt:12,eyeOpen:-4,eyeHeight:2,
+    bridge:-8,noseWidth:3,noseLength:-6,noseDepth:-4,tipAngle:2,
+    cheekbone:26,cheekHeight:14,cheekVolume:24,
+    mouthWidth:6,upperLip:-4,lowerLip:6,cornerLift:2,
+    jawWidth:12,jawHeight:-4,chinWidth:14,chinLength:-8,chinDepth:2
+  }
+}
+
+const dollSlim={
+  ...petite,id:'dollSlim',base:petite.id,name:'白模女性·修长',thumb:'./thumbs/bodies/doll-slim.webp',
+  recommendedFill:'realistic',outfit:[],
+  detail:{
+    ...petite.detail,
+    survey:{...petite.detail.survey,shoulderLevel:1,trapezius:10,neckChest:10.2},
+    proportions:{
+      head:-10,headWidth:-7,neck:-8,shoulder:-3,shoulderY:-2,arm:8,
+      upper:-8,lower:-6,hand:-2,chest:-4,waist:-14,hip:4,
+      pelvisY:46,kneeY:38,thigh:-5,knee:-7,calf:-6,ankle:-8,foot:-2,
+      ribDepth:-4,waistDepth:-8,seatDepth:4,legDepth:-4,shinDepth:2
+    }
+  },
+  pose:'stride',face:'neutral',
+  faceValues:{
+    faceWidth:10,forehead:6,temples:4,browHeight:-2,browArch:-8,browDepth:-4,
+    eyeSize:0,eyeSpace:8,eyeTilt:8,eyeOpen:-4,eyeHeight:4,
+    bridge:-10,noseWidth:2,noseLength:-8,noseDepth:-4,tipAngle:4,
+    cheekbone:22,cheekHeight:12,cheekVolume:10,
+    mouthWidth:4,upperLip:-2,lowerLip:4,cornerLift:4,
+    jawWidth:14,jawHeight:-6,chinWidth:12,chinLength:-10,chinDepth:0
+  }
+}
+
+const dollAthletic={
+  ...asianMale,id:'dollAthletic',base:asianMale.id,name:'白模男性·健硕',thumb:'./thumbs/bodies/doll-athletic.webp',
+  recommendedFill:'realistic',outfit:[],
+  detail:{
+    proportions:{
+      head:-6,headWidth:-4,neck:6,shoulder:14,shoulderY:4,underarm:8,
+      chestSide:10,chest:14,waist:-18,hip:-6,pelvisY:30,kneeY:24,
+      arm:4,upper:10,lower:8,hand:2,thigh:8,knee:0,calf:4,ankle:2,foot:2,
+      ribDepth:14,waistDepth:-12,seatDepth:-6,legDepth:8,shinDepth:4
+    }
+  },
+  pose:'contrapposto'
+}
+
+const dollMaleSlim={
+  ...asianMale,id:'dollMaleSlim',base:asianMale.id,name:'白模男性·修长',thumb:'./thumbs/bodies/doll-male-slim.webp',
+  recommendedFill:'realistic',outfit:[],
+  detail:{
+    proportions:{
+      head:-8,headWidth:-5,neck:-6,shoulder:6,shoulderY:2,arm:10,
+      upper:-8,lower:-6,hand:-2,chest:-2,waist:-10,hip:-8,
+      pelvisY:42,kneeY:34,thigh:-8,knee:-8,calf:-9,ankle:-9,foot:-3,
+      ribDepth:2,waistDepth:-6,seatDepth:-4,legDepth:-4,shinDepth:2
+    }
+  },
+  pose:'relaxed',face:'neutral',
+  faceValues:{
+    faceWidth:22,forehead:8,temples:8,browHeight:-16,browArch:-14,browDepth:30,
+    eyeSize:-6,eyeSpace:6,eyeTilt:8,eyeOpen:-6,eyeDepth:-10,
+    bridge:14,noseWidth:12,noseLength:16,noseDepth:8,tipAngle:2,
+    cheekbone:24,cheekVolume:-12,
+    jawWidth:32,jawHeight:-16,chinWidth:24,chinLength:10,chinDepth:12,
+    mouthWidth:12,upperLip:-8,lowerLip:-8
+  }
+}
+
+export const builtInBodies=[petite,anime,evan,jade,asianMale,dollHourglass,dollSlim,dollAthletic,dollMaleSlim]

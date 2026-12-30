@@ -33,6 +33,10 @@ licenses/index.html
 studio/micro-normal.bin
 thumbs/bodies/asian-male.webp
 thumbs/bodies/anime.webp
+thumbs/bodies/doll-athletic.webp
+thumbs/bodies/doll-hourglass.webp
+thumbs/bodies/doll-male-slim.webp
+thumbs/bodies/doll-slim.webp
 thumbs/bodies/evan.webp
 thumbs/bodies/jade.webp
 thumbs/bodies/petite.webp

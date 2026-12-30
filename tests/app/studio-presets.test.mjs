@@ -10,20 +10,31 @@ import {catalog} from '../../src/app/project-catalog.js'
 import {donorsFor} from '../../src/app/studio-presets.js'
 import {labelOf,normalizeProject} from '../../src/app/storage.js'
 
-test('Studio offers Petite, Anime, Evan, Jade and Asian Male, defaults to Petite, and uses base designs for blending',async()=>{
+test('Studio offers Petite, Anime, Evan, Jade, Asian Male and the doll presets, defaults to Petite, and uses base designs for blending',async()=>{
   const cards=await catalog('templates')
-  assert.deepEqual(cards.map(row=>row.name),['Petite','Anime','Evan','东亚女性 Jade','亚洲男性'])
+  assert.deepEqual(cards.map(row=>row.name),['Petite','Anime','Evan','东亚女性 Jade','亚洲男性',
+    '白模女性·沙漏','白模女性·修长','白模男性·健硕','白模男性·修长'])
   assert.equal(cards[0].thumb,'./thumbs/bodies/petite.webp')
   assert.equal(cards[1].thumb,'./thumbs/bodies/anime.webp')
   assert.equal(cards[3].thumb,'./thumbs/bodies/jade.webp')
   assert.equal(cards[4].thumb,'./thumbs/bodies/asian-male.webp')
+  assert.equal(cards[5].thumb,'./thumbs/bodies/doll-hourglass.webp')
+  assert.equal(cards[6].thumb,'./thumbs/bodies/doll-slim.webp')
+  assert.equal(cards[7].thumb,'./thumbs/bodies/doll-athletic.webp')
+  assert.equal(cards[8].thumb,'./thumbs/bodies/doll-male-slim.webp')
   assert.equal(project().name,'Petite 01')
   assert.equal(labelOf('asian'),'Petite')
-  assert.deepEqual(order,['asian','anime','evan','jade','asianMale'])
+  assert.deepEqual(order,['asian','anime','evan','jade','asianMale','dollHourglass','dollSlim','dollAthletic','dollMaleSlim'])
   assert.equal(presets.anime,presets.asian)
   assert.equal(presets.jade,presets.asian)
+  assert.equal(presets.dollHourglass,presets.asian)
+  assert.equal(presets.dollSlim,presets.asian)
+  assert.equal(presets.dollAthletic,presets.asianMale)
+  assert.equal(presets.dollMaleSlim,presets.asianMale)
   assert.equal(designControls.anime,designControls.asian)
   assert.equal(designControls.jade,designControls.asian)
+  assert.equal(designControls.dollHourglass,designControls.asian)
+  assert.equal(designControls.dollAthletic,designControls.asianMale)
   assert.deepEqual(Object.keys(presets),order)
   assert.deepEqual(Object.keys(designControls),order)
   assert.deepEqual(Object.keys(momentum),[])
@@ -49,6 +60,19 @@ test('Jade builds on the Asian base and Asian Male carries its own tape inputs a
   assert.equal(male.look.groom.cut,'sidePart')
   assert.equal(male.head.values.jawWidth,42)
   assert.deepEqual(male.targets,{})
+  for(const id of ['dollHourglass','dollSlim','dollAthletic','dollMaleSlim']){
+    const state=stateFor(id,'epic')
+    assert.equal(state.preset,id)
+    assert.equal(state.look.hair,'none')
+    assert.equal(state.outfit,undefined)
+    assert.ok(state.detail.proportions)
+    assert.deepEqual(state.targets,{})
+  }
+  assert.equal(stateFor('dollHourglass','epic').pose,'contrapposto')
+  assert.equal(stateFor('dollHourglass','epic').detail.proportions.waist,-20)
+  assert.equal(stateFor('dollSlim','epic').pose,'stride')
+  assert.equal(stateFor('dollAthletic','epic').detail.proportions.shoulder,14)
+  assert.equal(stateFor('dollMaleSlim','epic').head.values.jawWidth,32)
 })
 
 test('Evan carries editable tape inputs, face proportions and procedural hair without pinned targets',()=>{

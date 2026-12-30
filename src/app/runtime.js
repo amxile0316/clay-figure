@@ -44,6 +44,7 @@ export function stateFor(id,engine,library,prev){
     if(Object.keys(state.targets).length)state.solved=Array.from(entry.raw)
   }else if(body){
     if(body.fit==='petite')petiteCard(state,body)
+    else if(body.detail)state.detail=clone(body.detail)
     if(body.pose)state.pose=body.pose
     if(body.angles)state.angles=clone(body.angles)
     if(body.digits)Object.assign(state.digits,clone(body.digits))
