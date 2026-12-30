@@ -15,11 +15,15 @@ try{
   const errors=[]
   page.on('pageerror',error=>errors.push(error.message))
   const button=name=>page.getByRole('button',{name,exact:true})
-  // English is the default, whatever the browser language is.
+  // Simplified Chinese is the default in this edition, whatever the browser language is.
   await page.goto(origin)
+  await button('新建项目').waitFor()
+  assert.equal(await page.locator('html').getAttribute('lang'),'zh-CN')
+  // A stored choice is used on the next visit, without reloading a project.
+  await page.evaluate(()=>localStorage.setItem('forma.ui.language',JSON.stringify('en')))
+  await page.reload()
   await button('New Project').waitFor()
   assert.equal(await page.locator('html').getAttribute('lang'),'en')
-  // A stored choice is used on the next visit, without reloading a project.
   await page.evaluate(()=>localStorage.setItem('forma.ui.language',JSON.stringify('zh-CN')))
   await page.reload()
   await button('新建项目').waitFor()

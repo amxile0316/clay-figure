@@ -22,8 +22,9 @@ export async function loadLocale(id){
   return entry.load()
 }
 
-// English is the source language and the default. A language is used only
-// when someone picks it in Settings or opens a ?lang= link.
+// English stays the source language and catalog base. This edition defaults
+// to Simplified Chinese (see editor-locale.js); another language is used when
+// someone picks it in Settings or opens a ?lang= link.
 export function preferredLocale(...ids){
   for(const id of ids){
     const entry=findLocale(id)

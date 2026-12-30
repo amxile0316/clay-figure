@@ -72,9 +72,12 @@ function apply(definition){
     observer.observe(document.body,{childList:true,subtree:true,characterData:true,attributeFilter:attributes})
   }
 }
+// Chinese is the default interface language of this edition. A ?lang= link
+// wins, then the choice saved in Settings; otherwise fall back to zh-CN.
+export const defaultLocale='zh-CN'
 export async function initLocale(){
   const requested=new URLSearchParams(location.search).get('lang')
-  apply(await loadLocale(preferredLocale(requested,pref('language'))))
+  apply(await loadLocale(preferredLocale(requested,pref('language'),defaultLocale)))
 }
 export function currentLanguage(){return language}
 export function applyLanguage(definition){
