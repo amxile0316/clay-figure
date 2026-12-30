@@ -44,4 +44,41 @@ export const evan={
   hair:{color:'#332720',groom:{cut:'sidePart'}},outfit:[]
 }
 
-export const builtInBodies=[petite,anime,evan]
+// East Asian female study on the Asian base. Hair, outfit and face proportions
+// are chips on top of the Petite fit; the solver inputs stay the shared base.
+const jade={
+  ...petite,id:'jade',base:petite.id,name:'东亚女性 Jade',thumb:'./thumbs/bodies/jade.webp',
+  recommendedFill:'realistic',outfit:['sweater','pleats'],
+  detail:{
+    ...petite.detail,
+    survey:{...petite.detail.survey,shoulderLevel:2,trapezius:10.5,neckChest:9.8}
+  },
+  face:'neutral',
+  faceValues:{
+    faceWidth:16,forehead:6,temples:8,browHeight:-2,browArch:-6,browDepth:-8,
+    eyeSize:-2,eyeSpace:6,eyeTilt:12,eyeOpen:-6,eyeHeight:2,
+    bridge:-10,noseWidth:4,noseLength:-8,noseDepth:-4,tipAngle:4,
+    cheekbone:24,cheekHeight:12,cheekVolume:22,
+    mouthWidth:6,upperLip:-6,lowerLip:4,cornerLift:2,
+    jawWidth:16,jawHeight:-4,chinWidth:18,chinLength:-6,chinDepth:2
+  },
+  hair:{color:'#1b1817',groom:{cut:'waves',density:16000,width:62,frizz:5,gloss:38,roots:41,tips:4,
+    rootColor:'#14110f',rootLength:17,rootFeather:22}}
+}
+
+// East Asian male study with its own tape inputs, fitted from the same
+// studio solver as Evan. Measurements are centimetres and semantic controls.
+export const asianMale={
+  id:'asianMale',name:'亚洲男性',thumb:'./thumbs/bodies/asian-male.webp',recommendedFill:'realistic',
+  measurements:{0:172,1:96,4:79,7:93,10:37.5,17:31.5,21:38,27:-.10,28:-1.55,29:.55},
+  face:'neutral',faceValues:{
+    faceWidth:26,forehead:4,temples:12,browHeight:-20,browArch:-16,browDepth:32,
+    eyeSize:-10,eyeSpace:4,eyeTilt:12,eyeOpen:-8,eyeDepth:-12,
+    bridge:16,noseWidth:14,noseLength:18,noseDepth:12,tipAngle:2,
+    cheekbone:26,cheekVolume:-6,jawWidth:42,jawHeight:-22,chinWidth:30,chinLength:14,chinDepth:16,
+    mouthWidth:14,upperLip:-10,lowerLip:-10
+  },
+  hair:{color:'#141210',groom:{cut:'sidePart'}},outfit:[]
+}
+
+export const builtInBodies=[petite,anime,evan,jade,asianMale]

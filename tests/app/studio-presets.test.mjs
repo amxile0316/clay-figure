@@ -10,25 +10,45 @@ import {catalog} from '../../src/app/project-catalog.js'
 import {donorsFor} from '../../src/app/studio-presets.js'
 import {labelOf,normalizeProject} from '../../src/app/storage.js'
 
-test('Studio offers Petite, Anime and Evan, defaults to Petite, and uses base designs for blending',async()=>{
+test('Studio offers Petite, Anime, Evan, Jade and Asian Male, defaults to Petite, and uses base designs for blending',async()=>{
   const cards=await catalog('templates')
-  assert.deepEqual(cards.map(row=>row.name),['Petite','Anime','Evan'])
+  assert.deepEqual(cards.map(row=>row.name),['Petite','Anime','Evan','东亚女性 Jade','亚洲男性'])
   assert.equal(cards[0].thumb,'./thumbs/bodies/petite.webp')
   assert.equal(cards[1].thumb,'./thumbs/bodies/anime.webp')
+  assert.equal(cards[3].thumb,'./thumbs/bodies/jade.webp')
+  assert.equal(cards[4].thumb,'./thumbs/bodies/asian-male.webp')
   assert.equal(project().name,'Petite 01')
   assert.equal(labelOf('asian'),'Petite')
-  assert.deepEqual(order,['asian','anime','evan'])
+  assert.deepEqual(order,['asian','anime','evan','jade','asianMale'])
   assert.equal(presets.anime,presets.asian)
+  assert.equal(presets.jade,presets.asian)
   assert.equal(designControls.anime,designControls.asian)
+  assert.equal(designControls.jade,designControls.asian)
   assert.deepEqual(Object.keys(presets),order)
   assert.deepEqual(Object.keys(designControls),order)
   assert.deepEqual(Object.keys(momentum),[])
   assert.deepEqual(presetsFor('momentum'),[])
-  assert.deepEqual(defaultKeys({blendChoices:()=>donorsFor('epic').map(id=>[id,labelOf(id)])}),['asian','evan'])
+  assert.deepEqual(defaultKeys({blendChoices:()=>donorsFor('epic').map(id=>[id,labelOf(id)])}),['asian','evan','asianMale'])
   assert.equal(stateFor(undefined,'epic').pose,'asianFitted')
   assert.deepEqual(presetsFor('epic'),order)
   assert.equal(project().preset,'asian')
   assert.equal(project(undefined,'momentum').preset,'neutral')
+})
+
+test('Jade builds on the Asian base and Asian Male carries its own tape inputs and face',()=>{
+  const jade=stateFor('jade','epic')
+  assert.equal(jade.preset,'jade')
+  assert.equal(jade.pose,'asianFitted')
+  assert.equal(jade.look.groom.cut,'waves')
+  assert.equal(jade.head.values.cheekVolume,20)
+  assert.deepEqual(jade.detail.breasts,stateFor('asian','epic').detail.breasts)
+  assert.equal(jade.outfit,undefined)
+  const male=stateFor('asianMale','epic')
+  assert.equal(male.preset,'asianMale')
+  assert.equal(presets.asianMale[0],172)
+  assert.equal(male.look.groom.cut,'sidePart')
+  assert.equal(male.head.values.jawWidth,42)
+  assert.deepEqual(male.targets,{})
 })
 
 test('Evan carries editable tape inputs, face proportions and procedural hair without pinned targets',()=>{

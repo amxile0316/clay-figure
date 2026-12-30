@@ -40,9 +40,12 @@ test('previous Companion keeps its existing routes without probing unsupported l
 
 test('every starter body has its own thumbnail in the public web build',async()=>{
   const assets=new Set((await readFile('services/web-assets.txt','utf8')).trim().split(/\r?\n/))
+  const seen=new Set()
   for(const {name,thumb} of starter.bodies){
-    const path='thumbs/bodies/'+name.toLowerCase()+'.webp'
-    assert.equal(thumb,'./'+path,name)
+    assert.match(thumb,/^\.\/thumbs\/bodies\/[a-z0-9-]+\.webp$/,name)
+    const path=thumb.slice(2)
+    assert.ok(!seen.has(path),path)
+    seen.add(path)
     assert.ok(assets.has(path),path)
     assert.equal((await readFile('public/'+path)).toString('ascii',8,12),'WEBP',path)
   }
